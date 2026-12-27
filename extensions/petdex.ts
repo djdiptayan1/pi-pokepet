@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { homedir } from "node:os";
 import { basename, dirname, extname, isAbsolute, join, normalize, resolve, sep } from "node:path";
 
-export const PETDEX_MANIFEST_URL = "https://petdex.crafter.run/api/manifest";
+export const PETDEX_MANIFEST_URL = "https://petdex.dev/api/manifest";
 export const PETDEX_PETS_DIR = process.env.PI_POKEPET_PETDEX_DIR || join(homedir(), ".codex", "pets");
 
 export interface PetdexMetadata {

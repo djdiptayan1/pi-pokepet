@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { execSync } = require("node:child_process");
 
-const PETDEX_MANIFEST_URL = "https://petdex.crafter.run/api/manifest";
+const PETDEX_MANIFEST_URL = "https://petdex.dev/api/manifest";
 const PETDEX_PETS_DIR = process.env.PI_POKEPET_PETDEX_DIR || path.join(os.homedir(), ".codex", "pets");
 
 async function main() {
