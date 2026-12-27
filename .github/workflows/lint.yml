@@ -32,6 +32,9 @@ jobs:
       - name: Run Biome lint
         run: npm run lint
 
+      - name: Test
+        run: npm test
+
       - name: Verify package version bump (PR only)
         if: github.event_name == 'pull_request'
         run: npm run check-version

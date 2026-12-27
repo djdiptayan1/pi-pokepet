@@ -100,7 +100,6 @@ let spritesheetLoaded = false;
 let currentFrame = 0;
 let lastFrameTime = 0;
 const ATLAS_COLS = 8;
-const ATLAS_ROWS = 9;
 
 // Pacing state
 let posX = 60; // Start near the center (max offset is 120px)
@@ -306,7 +305,8 @@ function animate(timestamp) {
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 		const frameWidth = spritesheetImage.width / ATLAS_COLS;
-		const frameHeight = spritesheetImage.height / ATLAS_ROWS;
+		// Cells are 192x208. v2 sheets have 11 rows instead of 9, so derive height from width.
+		const frameHeight = (frameWidth * 13) / 12;
 
 		ctx.drawImage(
 			spritesheetImage,
