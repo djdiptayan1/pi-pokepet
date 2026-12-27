@@ -100,6 +100,10 @@ let spritesheetLoaded = false;
 let currentFrame = 0;
 let lastFrameTime = 0;
 const ATLAS_COLS = 8;
+// Petdex v2 sheets (1536x2288) have 11 rows of poses; all other sheets have 9.
+function atlasRows(width, height) {
+	return Math.abs(height / width - 2288 / 1536) < 0.01 ? 11 : 9;
+}
 
 // Pacing state
 let posX = 60; // Start near the center (max offset is 120px)
@@ -305,8 +309,7 @@ function animate(timestamp) {
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 		const frameWidth = spritesheetImage.width / ATLAS_COLS;
-		// Cells are 192x208. v2 sheets have 11 rows instead of 9, so derive height from width.
-		const frameHeight = (frameWidth * 13) / 12;
+		const frameHeight = spritesheetImage.height / atlasRows(spritesheetImage.width, spritesheetImage.height);
 
 		ctx.drawImage(
 			spritesheetImage,
