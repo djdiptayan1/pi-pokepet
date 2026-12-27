@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.5 - Current pi support
+
+- Use the `pi-tui` provided by pi instead of pinning 0.77.
+- Updated the Petdex manifest URL to `petdex.dev`.
+
 ## 1.6.4 - Linux companion fixes (duplicate windows & always-on-top)
 
 - Fixed two Electron companion windows appearing in a single terminal on Linux. The companion is spawned detached so it survives the agent, but when pi exited uncleanly (terminal closed, SIGKILL, crash) `session_shutdown` never ran to kill it, leaving an orphan window that stacked with the next session's window. The manager now records the live companion's PID in `~/.pi/agent/pokepet-electron.pid` and, once at startup, reaps a verified leftover pokepet window before spawning a new one. The PID is validated against the companion's `main.cjs` path so a recycled PID is never killed, and reaping only runs at startup so two genuinely concurrent pi sessions don't fight over one window.

@@ -1,6 +1,6 @@
 {
 	"name": "pi-pokepet",
-	"version": "1.6.4",
+	"version": "1.6.5",
 	"bin": {
 		"pi-pokepet": "./scripts/cli.js",
 		"pi-pets": "./scripts/cli.js",
@@ -37,7 +37,8 @@
 		"image": "https://raw.githubusercontent.com/djdiptayan1/pi-pokepet/main/demo.png"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-coding-agent": "*"
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
 	},
 	"scripts": {
 		"lint": "biome check .",
@@ -47,7 +48,8 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.16",
-		"tsx": "^4.22.3"
+		"tsx": "^4.22.3",
+		"@earendil-works/pi-tui": "*"
 	},
 	"files": [
 		"extensions",
@@ -57,7 +59,6 @@
 		"CHANGELOG.md"
 	],
 	"dependencies": {
-		"@earendil-works/pi-tui": "^0.77.0",
 		"electron": "^42.3.3",
 		"sharp": "^0.33.5"
 	}

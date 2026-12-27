@@ -14,6 +14,8 @@ It has two visual styles:
   fallback.
 - **ASCII pets**: the original compact and large terminal line-art roster.
 
+![pi-pokepet demo](https://raw.githubusercontent.com/djdiptayan1/pi-pokepet/main/demo.png)
+
 ## Install
 
 ```bash
