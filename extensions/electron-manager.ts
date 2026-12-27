@@ -228,6 +228,8 @@ function spawnElectron(binaryPath: string): void {
 		? ["--ozone-platform=x11", mainScript, `--port=${serverPort}`]
 		: [mainScript, `--port=${serverPort}`];
 	const env: NodeJS.ProcessEnv = { ...process.env };
+	// Set by Electron-based hosts (editor terminals); it makes Electron start as plain Node.
+	delete env.ELECTRON_RUN_AS_NODE;
 	if (forceX11) {
 		env.ELECTRON_OZONE_PLATFORM_HINT = "x11";
 		delete env.WAYLAND_DISPLAY;

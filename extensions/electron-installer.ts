@@ -18,7 +18,8 @@
 
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 
 const INSTALL_TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -26,6 +27,15 @@ const INSTALL_TIMEOUT_MS = 5 * 60 * 1000;
 export function hasDisplay(): boolean {
 	if (process.platform !== "linux") return true;
 	return Boolean(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
+}
+
+/** npm may hoist `electron` above `packageDir`, so look it up the way Node does. */
+function electronDir(packageDir: string): string {
+	try {
+		return dirname(createRequire(join(packageDir, "package.json")).resolve("electron/package.json"));
+	} catch {
+		return join(packageDir, "node_modules", "electron");
+	}
 }
 
 /**
@@ -36,7 +46,7 @@ export function hasDisplay(): boolean {
  * while the real binary (referenced by `path.txt`) is absent.
  */
 export function resolveElectronBinary(packageDir: string): string | null {
-	const electronPkgDir = join(packageDir, "node_modules", "electron");
+	const electronPkgDir = electronDir(packageDir);
 	const pathTxt = join(electronPkgDir, "path.txt");
 	if (!existsSync(pathTxt)) return null;
 	try {
@@ -52,7 +62,7 @@ export function resolveElectronBinary(packageDir: string): string | null {
 /** Best-effort Electron version: installed wrapper > declared range > pinned default. */
 export function getElectronVersion(packageDir: string): string {
 	try {
-		const v = JSON.parse(readFileSync(join(packageDir, "node_modules", "electron", "package.json"), "utf8")).version;
+		const v = JSON.parse(readFileSync(join(electronDir(packageDir), "package.json"), "utf8")).version;
 		if (typeof v === "string" && v) return v;
 	} catch {
 		// fall through
@@ -75,6 +85,8 @@ function spawnOnce(cmd: string, args: string[], cwd: string, log: (msg: string) 
 		// the user's ~/.npmrc has scripts globally disabled.
 		const env: NodeJS.ProcessEnv = { ...process.env };
 		env.npm_config_ignore_scripts = "false";
+		// In the standalone pi binary, execPath is pi itself; this makes it run install.js as Bun. Node ignores it.
+		env.BUN_BE_BUN = "1";
 		env.npm_config_audit = "false";
 		env.npm_config_fund = "false";
 		env.npm_config_progress = "false";
@@ -129,7 +141,7 @@ export function ensureElectronBinary(opts: { packageDir: string; log: (msg: stri
 
 	installPromise = (async () => {
 		const version = getElectronVersion(packageDir);
-		const electronPkgDir = join(packageDir, "node_modules", "electron");
+		const electronPkgDir = electronDir(packageDir);
 		const installScript = join(electronPkgDir, "install.js");
 
 		// Strategy 1: wrapper present (electron is a dependency) → run its own

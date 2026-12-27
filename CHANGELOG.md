@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.6 - Image pet fixes
+
+- Fixed first-run Electron setup failing when npm hoists `electron`.
+- Fixed the window not starting from Electron-based terminals (`ELECTRON_RUN_AS_NODE`).
+- Fixed newer (11-row) Petdex pets being cut in the wrong places.
+
 ## 1.6.5 - Current pi support
 
 - Use the `pi-tui` provided by pi instead of pinning 0.77.
