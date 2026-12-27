@@ -85,6 +85,8 @@ function spawnOnce(cmd: string, args: string[], cwd: string, log: (msg: string) 
 		// the user's ~/.npmrc has scripts globally disabled.
 		const env: NodeJS.ProcessEnv = { ...process.env };
 		env.npm_config_ignore_scripts = "false";
+		// In the standalone pi binary, execPath is pi itself; this makes it run install.js as Bun. Node ignores it.
+		env.BUN_BE_BUN = "1";
 		env.npm_config_audit = "false";
 		env.npm_config_fund = "false";
 		env.npm_config_progress = "false";
